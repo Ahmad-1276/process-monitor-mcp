@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "process-monitor-mcp"
+version = "0.1.0"
+description = "MCP server to list, search, inspect, and safely terminate processes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ahmad" }]
+keywords = ["mcp", "model-context-protocol", "processes", "monitoring", "psutil", "ai-agents"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "mcp>=1.20.0,<2",
+  "psutil>=6.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Ahmad-1276/process-monitor-mcp"
+Repository = "https://github.com/Ahmad-1276/process-monitor-mcp"
+Issues = "https://github.com/Ahmad-1276/process-monitor-mcp/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+process-monitor-mcp = "process_monitor_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/process_monitor_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
